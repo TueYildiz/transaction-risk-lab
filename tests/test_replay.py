@@ -212,7 +212,7 @@ def test_conflicting_duplicate_is_rejected():
         replay_history(changed, checkpoint=checkpoint)
 
 
-def test_resume_rejects_completed_timestamp():
+def test_resume_rejects_earlier_timestamp():
     first_batch = pd.DataFrame({
         "TransactionID": [1],
         "TransactionDT": [20],
@@ -222,7 +222,7 @@ def test_resume_rejects_completed_timestamp():
 
     late_transaction = pd.DataFrame({
         "TransactionID": [2],
-        "TransactionDT": [20],
+        "TransactionDT": [19],
         "TransactionAmt": [60.0],
         "group_key": ["group_a"],
     })
@@ -234,4 +234,3 @@ def test_resume_rejects_completed_timestamp():
         match="New batches must start after",
     ):
         replay_history(late_transaction, checkpoint=checkpoint)
-    

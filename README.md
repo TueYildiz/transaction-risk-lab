@@ -12,8 +12,20 @@ The project compares simple baselines and supervised learning models,
 evaluates historical behavioral features, and develops a review policy
 with a 50% development False Discovery Rate (FDR) target.
 
-**Final outcome:** The capacity constraint was respected, but the
-50% FDR target did not generalize to the held-out test period.
+### Results at a glance
+
+| Period | Reviewed | Confirmed fraud | Precision | False discovery rate |
+|---|---:|---:|---:|---:|
+| Policy development (threshold selected here) | 71 | 37 | 52.11% | 47.89% |
+| Held-out test (threshold fixed) | 535 | 40 | 7.48% | 92.52% |
+
+**Conclusion:** The held-out review rate was 0.60%, below the 1% cap,
+but the 50% FDR target was not met. In the
+[development-only diagnostic](reports/policy_stability.md), model ranking
+outperformed amount-only ranking at the same 1% budget in all three
+chronological blocks, while the fixed threshold missed the precision target
+in both forward checks. This is evidence of ranking value, not a
+deployment-ready review policy.
 
 ## Data
 
